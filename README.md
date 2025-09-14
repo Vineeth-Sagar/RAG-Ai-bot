@@ -1,2 +1,4 @@
 # RAG-Ai-bot
 A fully functional RAG pipeline built with a modern, scalable tech stack. This workflow demonstrates an end-to-end process for creating a private knowledge base.
+
+I used @n8n.io for its visual workflow capabilities, running it locally via @Docker for a clean development environment. A Google Drive Trigger node automatically picks up new documents (e.g., XLSX files).The text is extracted, then passed to the Google Gemini Embeddings model to generate vectors. @Supabase serves as the PostgreSQL-based vector database, using its pgvector extension for efficient similarity searches. When a user query comes in, the AI Agent embeds the query, performs a similarity search against the Suparbase vector store to find relevant context, and then feeds that context along with the original query to an @OpenAI chat model to generate a final, informed response.
